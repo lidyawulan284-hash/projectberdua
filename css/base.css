@@ -1,0 +1,527 @@
+/* ==========================================================================
+   BASE.CSS — Dark Maroon / Deep Burgundy Luxury Editorial Theme
+   ========================================================================== */
+:root {
+  --dark-maroon: #380510;
+  --deep-burgundy: #4A0718;
+  --burgundy: #650D25;
+  --wine-red: #922D4A;
+  --dusty-rose: #C47789;
+  --soft-rose: #E8C4C9;
+  --warm-ivory: #FFF5F2;
+
+  --bg-cream: #380510;
+  --bg-blush: #4A0718;
+  --bg-maroon-night: #380510;
+  --surface-white: #650D25;
+  --surface-soft-rose: rgba(146, 45, 74, 0.24);
+
+  --rose: #C47789;
+  --rose-hover: #922D4A;
+  --rose-deep: #E8C4C9;
+  --rose-soft: #C47789;
+  --champagne: #E8C4C9;
+  --champagne-soft: #E8C4C9;
+  --rose-border: rgba(196, 119, 137, 0.34);
+  --rose-line: rgba(196, 119, 137, 0.28);
+
+  --env-top: #922D4A;
+  --env-side: #650D25;
+  --env-bottom: #53091D;
+
+  --text-primary: #FFF5F2;
+  --text-secondary: #E8C4C9;
+  --text-muted: #C47789;
+
+  --border-card: rgba(196, 119, 137, 0.22);
+  --border-nav: rgba(196, 119, 137, 0.16);
+
+  --shadow-card: 0 16px 38px rgba(18, 1, 6, 0.42), 0 2px 8px rgba(18, 1, 6, 0.28);
+  --shadow-card-hover: 0 22px 48px rgba(18, 1, 6, 0.56);
+  --shadow-polaroid: 0 18px 42px rgba(16, 1, 5, 0.5), 0 4px 10px rgba(16, 1, 5, 0.3);
+  --shadow-btn: 0 14px 32px rgba(16, 1, 6, 0.5), 0 0 24px rgba(146, 45, 74, 0.32);
+
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-height: 68px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  color: var(--text-primary);
+  background-color: var(--bg-cream);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   LAYOUT & SECTION HEADERS
+   ========================================================================== */
+header, main, footer {
+  position: relative;
+  z-index: 10;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.container-wide {
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+section {
+  padding: 104px 0;
+  scroll-margin-top: var(--nav-height);
+  position: relative;
+}
+
+.section-fullscreen {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 72px 0;
+}
+
+/* Soft ambient breathing orbs for Hero & Waktu Kita */
+.ambient-orbs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.45;
+  will-change: transform;
+  animation: orbDrift 18s ease-in-out infinite alternate;
+}
+
+.ambient-orb-1 {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(146, 45, 74, 0.34), transparent 70%);
+  top: -120px;
+  left: -80px;
+}
+
+.ambient-orb-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(101, 13, 37, 0.55), transparent 70%);
+  bottom: -140px;
+  right: -90px;
+  animation-delay: -7s;
+  animation-duration: 22s;
+}
+
+.ambient-orb-3 {
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(196, 119, 137, 0.18), transparent 70%);
+  top: 40%;
+  left: 55%;
+  animation-delay: -11s;
+  animation-duration: 25s;
+}
+
+/* Flowing translucent silk abstract curves (matching dark maroon reference) */
+.silk-curves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes orbDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(32px, -24px, 0) scale(1.08); }
+  100% { transform: translate3d(-24px, 28px, 0) scale(0.95); }
+}
+
+section > .container,
+section > .container-wide,
+section > .hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.band-blush {
+  background: linear-gradient(180deg, #4A0718 0%, #3E0614 50%, #4A0718 100%);
+  border-top: 1px solid rgba(196, 119, 137, 0.14);
+  border-bottom: 1px solid rgba(196, 119, 137, 0.14);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 660px;
+  margin: 0 auto 56px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--soft-rose);
+  margin-bottom: 16px;
+}
+
+.eyebrow::before,
+.eyebrow::after {
+  content: "";
+  width: 44px;
+  height: 1px;
+  opacity: 0.65;
+}
+
+.eyebrow::before {
+  background: linear-gradient(90deg, transparent, var(--dusty-rose));
+}
+
+.eyebrow::after {
+  background: linear-gradient(90deg, var(--dusty-rose), transparent);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.8vw, 3.45rem);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.section-subtitle {
+  font-size: 0.98rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   BUTTONS & ICON ACTIONS
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-smooth), background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-rose {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #922D4A 0%, #650D25 100%);
+  color: #FFF5F2;
+  border: 1px solid rgba(232, 196, 201, 0.28);
+  box-shadow: var(--shadow-btn);
+}
+
+.btn-rose::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 245, 242, 0.28) 50%, transparent 80%);
+  transition: left 0.7s var(--ease-smooth);
+  pointer-events: none;
+}
+
+.btn-rose:hover::after {
+  left: 140%;
+}
+
+.btn-rose:hover {
+  background: linear-gradient(135deg, #A33555 0%, #78122E 100%);
+  border-color: rgba(232, 196, 201, 0.45);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px rgba(16, 1, 6, 0.58), 0 0 28px rgba(146, 45, 74, 0.42);
+}
+
+.btn-soft-rose {
+  background: linear-gradient(135deg, #650D25 0%, #4A0718 100%);
+  color: #FFF5F2;
+  border: 1px solid rgba(196, 119, 137, 0.4);
+  box-shadow: 0 8px 22px rgba(18, 1, 6, 0.35);
+}
+
+.btn-soft-rose:hover {
+  background: linear-gradient(135deg, #922D4A 0%, #650D25 100%);
+  border-color: rgba(232, 196, 201, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-white {
+  background: rgba(101, 13, 37, 0.85);
+  color: #FFF5F2;
+  border: 1px solid rgba(196, 119, 137, 0.38);
+  box-shadow: 0 8px 22px rgba(16, 1, 5, 0.36);
+}
+
+.btn-white:hover {
+  border-color: rgba(232, 196, 201, 0.55);
+  background: #922D4A;
+  color: #FFF5F2;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(16, 1, 5, 0.48);
+}
+
+.btn-white-muted {
+  background: rgba(74, 7, 24, 0.8);
+  color: #E8C4C9;
+  border: 1px solid rgba(196, 119, 137, 0.3);
+  padding: 10px 20px;
+  font-size: 0.83rem;
+  box-shadow: 0 6px 18px rgba(16, 1, 5, 0.32);
+}
+
+.btn-white-muted:hover {
+  color: #FFF5F2;
+  background: rgba(101, 13, 37, 0.95);
+  border-color: rgba(232, 196, 201, 0.48);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #E8C4C9;
+  padding: 10px 18px;
+  font-size: 0.86rem;
+}
+
+.btn-ghost:hover {
+  color: #FFF5F2;
+  background-color: rgba(146, 45, 74, 0.25);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #A82846 0%, #7C122D 100%);
+  color: #FFF5F2;
+  border: 1px solid rgba(232, 196, 201, 0.25);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #BA3050 0%, #8E1635 100%);
+}
+
+.icon-action {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #C47789;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.icon-action:hover {
+  color: #FFF5F2;
+  background-color: rgba(146, 45, 74, 0.42);
+}
+
+.icon-action.delete:hover {
+  color: #FFF5F2;
+  background-color: rgba(168, 40, 70, 0.55);
+}
+
+/* Progressive scroll-reveal: calm editorial glide + subtle focus settle */
+.js-reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(3px);
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.js-reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Staggered child entrances inside visible sections (releases transform after entry so hover & tilt stay smooth) */
+.js-reveal-ready .reveal:not(.is-visible) .stagger-item {
+  opacity: 0;
+}
+
+.js-reveal-ready .reveal.is-visible .stagger-item {
+  animation: staggerIn 0.82s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--stagger, 0) * 85ms) backwards;
+}
+
+@keyframes staggerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) rotate(var(--tilt, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+}
+
+/* ==========================================================================
+   FLOATING HEARTS LAYER & TOGGLE PILL
+   ========================================================================== */
+.hearts-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+  transition: opacity 0.45s ease;
+}
+
+.hearts-canvas.is-off {
+  opacity: 0;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -36px;
+  color: var(--dusty-rose);
+  opacity: 0;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: floatHeartUp var(--dur, 18s) linear var(--delay, 0s) infinite;
+}
+
+.floating-heart svg {
+  width: var(--size, 14px);
+  height: var(--size, 14px);
+  fill: currentColor;
+  display: block;
+}
+
+@keyframes floatHeartUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--alpha, 0.28);
+  }
+  50% {
+    transform: translateY(-54vh) translateX(var(--sway, 18px)) rotate(10deg);
+    opacity: var(--alpha, 0.28);
+  }
+  88% {
+    opacity: var(--alpha, 0.24);
+  }
+  100% {
+    transform: translateY(-112vh) translateX(calc(var(--sway, 18px) * -0.5)) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+.hearts-toggle-pill {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(74, 7, 24, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(196, 119, 137, 0.42);
+  box-shadow: 0 10px 26px rgba(16, 1, 5, 0.48);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--warm-ivory);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hearts-toggle-pill:hover {
+  transform: translateY(-2px);
+  background: rgba(101, 13, 37, 0.96);
+  border-color: rgba(232, 196, 201, 0.56);
+  box-shadow: 0 14px 30px rgba(16, 1, 5, 0.58);
+}
+
+.hearts-toggle-pill svg {
+  width: 14px;
+  height: 14px;
+  fill: var(--dusty-rose);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hearts-toggle-pill.is-off svg {
+  opacity: 0.35;
+  transform: scale(0.9);
+}

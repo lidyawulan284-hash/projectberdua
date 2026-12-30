@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abel &amp; Lidya — Sebuah Ruang Kecil Tentang Kita</title>
+  <meta name="description" content="Sebuah ruang kecil tentang Abel &amp; Lidya — waktu kebersamaan, cerita kita, galeri Polaroid, alasan manis, dan sepucuk surat cinta." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/lockscreen.css" />
+  <link rel="stylesheet" href="css/music.css" />
+</head>
+<body class="is-locked">
+  <!-- Cute Soft-Pink Passcode Lock Screen Overlay -->
+  <div class="lock-overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-label="Masukkan PIN">
+    <div class="lock-card" id="lockCard">
+      <!-- Cute Bunny Illustration with Dusty Rose Cheek Ribbons -->
+      <div class="lock-bunny" aria-hidden="true">
+        <svg viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left & Right Bunny Ears -->
+          <path d="M46 34 C44 10, 58 8, 59 33" stroke="#FFF5F2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#4A0718" />
+          <path d="M81 33 C82 8, 96 10, 94 34" stroke="#FFF5F2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="#4A0718" />
+          <!-- Fluffy Cloud-Shaped Cheeks / Side Outline -->
+          <path d="M40 44 C26 45, 25 60, 35 64 C24 70, 27 86, 42 87" stroke="#FFF5F2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M100 44 C114 45, 115 60, 105 64 C116 70, 113 86, 98 87" stroke="#FFF5F2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Cute Oval Eyes -->
+          <ellipse cx="57" cy="60" rx="4.2" ry="6" fill="#FFF5F2" />
+          <ellipse cx="83" cy="60" rx="4.2" ry="6" fill="#FFF5F2" />
+          <circle cx="55.6" cy="57.6" r="1.4" fill="#380510" />
+          <circle cx="81.6" cy="57.6" r="1.4" fill="#380510" />
+          <!-- Cute Bunny Mouth (w) -->
+          <path d="M63.5 68.5 C64.5 73.2, 69 73.2, 70 69.2 C71 73.2, 75.5 73.2, 76.5 68.5" stroke="#FFF5F2" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Left Dusty Rose Ribbon Bow -->
+          <path d="M45 68 L36 64.5 L36 71.5 Z" fill="#C47789" />
+          <path d="M45 68 L52 64.5 L52 71.5 Z" fill="#C47789" />
+          <circle cx="44.5" cy="68" r="2.2" fill="#E8C4C9" />
+          <!-- Right Dusty Rose Ribbon Bow -->
+          <path d="M95 68 L88 64.5 L88 71.5 Z" fill="#C47789" />
+          <path d="M95 68 L104 64.5 L104 71.5 Z" fill="#C47789" />
+          <circle cx="95.5" cy="68" r="2.2" fill="#E8C4C9" />
+        </svg>
+      </div>
+
+      <!-- 6 Heart PIN Indicators -->
+      <div class="lock-hearts" id="lockHearts" aria-label="Indikator 6 digit passcode">
+        <span class="lock-heart"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg></span>
+        <span class="lock-heart"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg></span>
+        <span class="lock-heart"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg></span>
+        <span class="lock-heart"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg></span>
+        <span class="lock-heart"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg></span>
+        <span class="lock-heart"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg></span>
+      </div>
+
+      <!-- Feedback Message -->
+      <p class="lock-feedback" id="lockFeedback" role="status" aria-live="polite"></p>
+
+      <!-- 3x3 + 0 Keypad -->
+      <div class="lock-keypad" id="lockKeypad">
+        <button type="button" class="lock-key" data-lock-digit="1">1</button>
+        <button type="button" class="lock-key" data-lock-digit="2">2</button>
+        <button type="button" class="lock-key" data-lock-digit="3">3</button>
+        <button type="button" class="lock-key" data-lock-digit="4">4</button>
+        <button type="button" class="lock-key" data-lock-digit="5">5</button>
+        <button type="button" class="lock-key" data-lock-digit="6">6</button>
+        <button type="button" class="lock-key" data-lock-digit="7">7</button>
+        <button type="button" class="lock-key" data-lock-digit="8">8</button>
+        <button type="button" class="lock-key" data-lock-digit="9">9</button>
+        <span class="lock-key-spacer" aria-hidden="true"></span>
+        <button type="button" class="lock-key" data-lock-digit="0">0</button>
+        <button type="button" class="lock-key lock-key-backspace" data-lock-backspace aria-label="Hapus satu angka" title="Hapus">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+
+      <p class="lock-hint">hint : our date xixi! &#x1F497;</p>
+    </div>
+  </div>
+
+  <!-- Ambient Floating Hearts Background -->
+  <div class="hearts-canvas" id="heartsCanvas" aria-hidden="true"></div>
+
+  <!-- Fixed Bottom-Right Hearts Toggle Pill -->
+  <button type="button" class="hearts-toggle-pill" id="btnToggleHearts" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+    </svg>
+    <span id="heartsToggleLabel">Hati: Nyala</span>
+  </button>
+
+  <!-- Hidden file input for 1-click Polaroid photo/video replacement -->
+  <input type="file" id="quickReplaceFileInput" accept="image/*,video/*" style="display:none;" aria-hidden="true" />
+
+  <!-- Minimal Sticky Navigation -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#beranda" class="brand-mark" aria-label="Beranda Abel dan Lidya">
+        <span>A</span><span class="amp">&amp;</span><span>L</span>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Navigasi utama">
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#waktu-kita">Waktu Kita</a></li>
+            <li><a href="#cerita">Cerita</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#surat">Surat</a></li>
+            <li><a href="#lagu-kita">Lagu Kita</a></li>
+          </ul>
+        </nav>
+
+        <button type="button" class="nav-lock-btn" id="btnReopenLock" aria-label="Kunci halaman dan kembali ke layar PIN" title="Kembali ke layar PIN">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Kunci</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+          aria-controls="navLinks"
+        >
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="beranda" class="hero">
+      <div class="ambient-orbs" aria-hidden="true">
+        <span class="ambient-orb ambient-orb-1"></span>
+        <span class="ambient-orb ambient-orb-2"></span>
+      </div>
+      <!-- Flowing Abstract Dark Maroon Silk Curves (Reference Design) -->
+      <svg class="silk-curves silk-curves-hero" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="silkTopA" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#922D4A" stop-opacity="0.44" />
+            <stop offset="65%" stop-color="#650D25" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#380510" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="silkTopB" x1="0%" y1="0%" x2="100%" y2="85%">
+            <stop offset="0%" stop-color="#650D25" stop-opacity="0.52" />
+            <stop offset="70%" stop-color="#4A0718" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#380510" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="silkBotA" x1="100%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#922D4A" stop-opacity="0.46" />
+            <stop offset="65%" stop-color="#650D25" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#380510" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="silkBotB" x1="100%" y1="100%" x2="10%" y2="20%">
+            <stop offset="0%" stop-color="#650D25" stop-opacity="0.55" />
+            <stop offset="72%" stop-color="#4A0718" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#380510" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- Top-left sweeping satin ribbons -->
+        <path d="M-40,-20 L510,-20 C420,110 290,155 180,225 C85,285 25,355 -40,420 Z" fill="url(#silkTopA)" />
+        <path d="M-40,-20 L425,-20 C355,140 275,260 155,318 C65,360 12,410 -40,485 Z" fill="url(#silkTopB)" />
+        <path d="M495,-10 C408,116 284,160 176,228 C82,288 20,356 -30,418" fill="none" stroke="#C47789" stroke-opacity="0.22" stroke-width="1.2" />
+        <path d="M418,-10 C348,144 268,262 150,320 C62,362 10,412 -30,482" fill="none" stroke="#E8C4C9" stroke-opacity="0.14" stroke-width="1" />
+        <!-- Bottom-right sweeping satin ribbons -->
+        <path d="M1480,920 L1020,920 C1105,765 1175,650 1295,580 C1360,542 1425,522 1480,505 Z" fill="url(#silkBotA)" />
+        <path d="M1480,920 L920,920 C1015,825 1150,765 1280,745 C1365,732 1430,700 1480,665 Z" fill="url(#silkBotB)" />
+        <path d="M1026,920 C1110,768 1178,654 1296,584 C1362,545 1426,524 1480,508" fill="none" stroke="#C47789" stroke-opacity="0.22" stroke-width="1.2" />
+        <path d="M926,920 C1020,828 1154,768 1282,748 C1366,735 1430,704 1480,668" fill="none" stroke="#E8C4C9" stroke-opacity="0.14" stroke-width="1" />
+      </svg>
+      <div class="hero-inner">
+        <p class="eyebrow">Sebuah Ruang Kecil Tentang Kita</p>
+        <h1 class="hero-title">Abel <span class="amp">&amp;</span> Lidya</h1>
+        <p class="hero-subtitle">
+          Untuk setiap tawa yang kita bagi, cerita yang kita tulis bersama, dan rumah yang selalu kutemukan di dalam dirimu.
+        </p>
+        <a href="#waktu-kita" class="btn btn-rose hero-cta">
+          <span>Jelajahi Cerita Kita</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <polyline points="19 12 12 19 5 12" />
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. Waktu Kita (Full-Screen Relationship Counter) -->
+    <section id="waktu-kita" class="band-blush counter-section section-fullscreen">
+      <div class="ambient-orbs" aria-hidden="true">
+        <span class="ambient-orb ambient-orb-2"></span>
+        <span class="ambient-orb ambient-orb-3"></span>
+      </div>
+      <div class="container reveal">
+        <p class="eyebrow" id="counterEyebrow">Sejak Hari Itu</p>
+        <h2 class="section-title">Setiap Detik Bersamamu</h2>
+        <p class="counter-since-line">
+          <span id="counterSincePrefix">Kita telah melangkah bersama sejak</span>
+          <span class="counter-since-date" id="anniversaryDisplay">14 Februari 2024</span>
+        </p>
+
+        <div class="counter-grid" role="group" aria-label="Penghitung waktu kebersamaan">
+          <div class="counter-card stagger-item" style="--stagger:0;">
+            <span class="counter-num" id="cntTotalDays">0</span>
+            <span class="counter-label">Hari</span>
+          </div>
+          <div class="counter-card stagger-item" style="--stagger:1;">
+            <span class="counter-num" id="cntHours">00</span>
+            <span class="counter-label">Jam</span>
+          </div>
+          <div class="counter-card stagger-item" style="--stagger:2;">
+            <span class="counter-num" id="cntMinutes">00</span>
+            <span class="counter-label">Menit</span>
+          </div>
+          <div class="counter-card stagger-item" style="--stagger:3;">
+            <span class="counter-num" id="cntSeconds">00</span>
+            <span class="counter-label">Detik</span>
+          </div>
+        </div>
+
+        <p class="counter-breakdown" id="counterBreakdown"></p>
+
+        <button type="button" class="btn btn-white-muted" id="btnEditAnniversary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Atur Tanggal Jadian</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Cerita Kita (Timeline) -->
+    <section id="cerita">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Jejak Langkah</p>
+          <h2 class="section-title">Cerita Kita</h2>
+          <p class="section-subtitle">
+            Kumpulan momen sederhana yang membuat perjalanan ini terasa istimewa.
+          </p>
+          <div class="timeline-header-action">
+            <button type="button" class="btn btn-soft-rose" id="btnAddTimeline">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Tambah Momen Baru</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="timelineContainer" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- 4. Galeri Kenangan (Wide Polaroid Wall: Square/Portrait + Landscape) -->
+    <section id="galeri" class="gallery-section section-fullscreen">
+      <div class="container-wide">
+        <div class="section-header reveal">
+          <p class="eyebrow">Momen Terbingkai</p>
+          <h2 class="section-title">Galeri Kenangan</h2>
+          <p class="section-subtitle">
+            Klik tombol kamera di setiap foto untuk menggantinya, atau klik ikon bingkai di kanan atas foto untuk mengubah bentuk Landscape / Potret.
+          </p>
+          <div class="gallery-header-action">
+            <button type="button" class="btn btn-white" id="btnAddPhoto">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span>Tambah Foto Polaroid</span>
+            </button>
+            <button type="button" class="btn btn-soft-rose" id="btnAddVideo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
+              <span>Tambah Video Kenangan</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="polaroidContainer" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- 5. Alasan Manis (Flip Cards) -->
+    <section id="alasan">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Alasan Manis</p>
+          <h2 class="section-title">Hal-Hal Kecil yang Aku Suka dari Kamu</h2>
+          <p class="section-subtitle">
+            Sentuh atau klik setiap kartu untuk membaca pesan kecilnya, Abel.
+          </p>
+          <div class="flip-header-action">
+            <button type="button" class="btn btn-soft-rose" id="btnAddCard">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              <span>Tambah Kartu Baru</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="flipContainer" class="reveal"></div>
+      </div>
+    </section>
+
+    <!-- 6. Sepucuk Surat Untukmu (Full-Screen Interactive Envelope) -->
+    <section id="surat" class="band-blush section-fullscreen">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Dari Hati</p>
+          <h2 class="section-title">Sepucuk Surat Untukmu</h2>
+          <p class="section-subtitle" id="envelopeSubtitle">
+            Klik amplop di bawah ini untuk membukanya.
+          </p>
+        </div>
+
+        <div class="letter-stage reveal">
+          <div class="envelope-scene" id="envelopeScene">
+            <div
+              class="envelope-wrapper"
+              id="envelopeTrigger"
+              role="button"
+              tabindex="0"
+              aria-expanded="false"
+              aria-controls="letterSheetWrap"
+              aria-label="Buka atau tutup amplop surat cinta"
+            >
+              <div class="envelope-body"></div>
+              <div class="envelope-paper" aria-hidden="true">
+                <div class="envelope-paper-title" id="previewLetterTitle"></div>
+                <div class="envelope-paper-lines" id="previewLetterExcerpt"></div>
+              </div>
+              <div class="envelope-pocket"></div>
+              <div class="envelope-flap"></div>
+              <div class="heart-seal" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="letter-sheet-wrap" id="letterSheetWrap" aria-hidden="true">
+            <article class="letter-sheet">
+              <h3 class="letter-salutation" id="letterTitleDisplay"></h3>
+              <div class="letter-body" id="letterBodyDisplay"></div>
+              <p class="letter-signature" id="letterSignatureDisplay"></p>
+              <div class="letter-controls">
+                <button type="button" class="btn btn-white-muted" id="btnCloseEnvelope">Tutup Amplop</button>
+                <button type="button" class="btn btn-rose" id="btnEditLetter">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                  </svg>
+                  <span>Edit Surat</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- 7. Lagu & Lirik Kita (Cinematic Dark Music + Lyrics Experience) -->
+    <section id="lagu-kita" class="music-section">
+      <!-- Dynamic Translucent Blurred Couple Photo/Video Backdrop + Top/Bottom Moving Light Glows -->
+      <div class="music-backdrop" aria-hidden="true">
+        <img id="musicBgA" class="music-backdrop-img is-active" alt="" />
+        <img id="musicBgB" class="music-backdrop-img" alt="" />
+        <video id="musicBgVideo" class="music-backdrop-video" muted loop playsinline autoplay></video>
+        <div class="music-backdrop-scrim"></div>
+        <div class="music-glow music-glow-top"></div>
+        <div class="music-glow music-glow-bottom"></div>
+      </div>
+
+      <!-- Hidden HTML5 Audio Element & Slide Photo/Video Picker -->
+      <audio id="musicAudioEl" src="audio/about-you.mp3" preload="auto"></audio>
+      <input type="file" id="inputMusicSlidePhoto" accept="image/*,video/*" style="display:none;" aria-hidden="true" />
+
+      <div class="music-shell reveal" id="musicShell">
+        <!-- Couple Cutout Silhouette (Right before Play -> Glides to Left when Playing) -->
+        <div class="music-couple-cutout" aria-hidden="true">
+          <img src="images/abel-lidya-cutout.png" alt="" />
+        </div>
+
+        <!-- Main Stage: Large Photo & Word-by-Word Karaoke Lyrics (emerges smoothly on Play) -->
+        <div class="music-stage-wrap">
+          <div class="music-stage">
+            <div class="lyric-slot" id="lyricSlotTop" aria-live="polite"></div>
+
+            <div class="music-photo-stage" id="musicPhotoStage">
+              <div class="music-photo-card is-active" id="musicCardA">
+                <div class="music-photo-inner">
+                  <img id="musicPhotoA" class="music-photo-img" alt="Foto kenangan Abel dan Lidya" />
+                  <video id="musicVideoA" class="music-photo-video" muted loop playsinline autoplay></video>
+                </div>
+              </div>
+              <div class="music-photo-card" id="musicCardB">
+                <div class="music-photo-inner">
+                  <img id="musicPhotoB" class="music-photo-img" alt="Foto kenangan Abel dan Lidya" />
+                  <video id="musicVideoB" class="music-photo-video" muted loop playsinline autoplay></video>
+                </div>
+              </div>
+
+              <div class="music-photo-actions">
+                <button type="button" class="music-photo-btn music-photo-btn-reset" id="btnResetMusicPhoto" title="Kembalikan ke media bawaan slide ini" aria-label="Reset media slide ini">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10"></polyline>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                  </svg>
+                </button>
+                <button type="button" class="music-photo-btn" id="btnChangeMusicPhoto" title="Ganti foto atau video khusus slide ini saja (tidak mengubah Galeri di atas)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                  </svg>
+                  <span>Ganti Foto / Video</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="music-dots" id="musicDots" role="tablist" aria-label="Navigasi baris lirik"></div>
+          </div>
+        </div>
+
+        <!-- Floating Glassmorphism Music Player (Large & Centered before Play -> Docks & Shrinks to Right on Play) -->
+        <aside class="music-player-card" id="musicPlayerCard" aria-label="Pemutar lagu">
+          <div class="player-cover-wrap">
+            <img id="playerCoverImg" src="images/about-you-cover.jpg" alt="Album cover About You — The 1975" />
+          </div>
+
+          <div class="player-meta">
+            <h3 class="player-title" id="playerSongTitle">About You</h3>
+            <p class="player-artist" id="playerSongArtist">The 1975</p>
+          </div>
+
+          <div class="player-progress-wrap">
+            <div class="player-time-row">
+              <span id="playerTimeCurrent">0:00</span>
+              <span id="playerTimeRemain">-0:59</span>
+            </div>
+            <div class="player-progress-bar" id="playerProgressBar" role="slider" aria-label="Progres lagu" tabindex="0">
+              <div class="player-progress-fill" id="playerProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="player-controls">
+            <button type="button" class="player-ctrl-btn" id="btnPlayerPrev" aria-label="Lirik sebelumnya" title="Sebelumnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+              </svg>
+            </button>
+
+            <button type="button" class="player-play-btn" id="btnPlayerPlay" aria-label="Putar lagu">
+              <svg id="iconPlay" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <svg id="iconPause" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;" aria-hidden="true">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+              </svg>
+            </button>
+
+            <button type="button" class="player-ctrl-btn" id="btnPlayerNext" aria-label="Lirik berikutnya" title="Berikutnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z" />
+              </svg>
+            </button>
+
+            <button type="button" class="player-ctrl-btn" id="btnPlayerMute" aria-label="Bisukan atau nyalakan suara" title="Suara">
+              <svg id="iconVolOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+              <svg id="iconVolOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="player-volume-row">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            </svg>
+            <input type="range" id="playerVolume" class="player-volume-slider" min="0" max="1" step="0.05" value="0.8" aria-label="Atur volume" />
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-line">Dibuat dengan sayang oleh <em>Abel &amp; Lidya</em></p>
+      <p class="footer-copy">&copy; 2026 Abel &amp; Lidya. Semoga kita selalu bersama.</p>
+      <button type="button" class="footer-reset" id="btnResetDefaults">Kembalikan ke contoh awal</button>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="modalAnniversary" role="dialog" aria-modal="true" aria-labelledby="modalAnniversaryTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalAnniversaryTitle">Atur Tanggal Jadian</h3>
+        <button type="button" class="icon-action" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formAnniversary">
+        <div class="form-group">
+          <label class="form-label" for="inputAnniversaryDate">Tanggal Jadian</label>
+          <input type="date" id="inputAnniversaryDate" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputAnniversaryTime">Jam (Opsional)</label>
+          <input type="time" id="inputAnniversaryTime" class="form-input" value="19:00" />
+          <p class="form-hint">Penghitung waktu akan diperbarui otomatis dan tersimpan di browser ini.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-rose">Simpan Tanggal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalTimeline" role="dialog" aria-modal="true" aria-labelledby="modalTimelineTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTimelineTitle">Tambah Momen Baru</h3>
+        <button type="button" class="icon-action" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formTimeline">
+        <input type="hidden" id="timelineEditId" />
+        <div class="form-group">
+          <label class="form-label" for="inputTimelineTag">Tanggal atau Label Momen</label>
+          <input type="text" id="inputTimelineTag" class="form-input" placeholder="Misal: 14 FEBRUARI 2024 atau MOMEN FAVORIT" maxlength="60" required />
+          <p class="form-hint">Bisa diisi tanggal spesial atau penanda singkat seperti "Awal Pertemuan".</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputTimelineTitle">Judul Momen</label>
+          <input type="text" id="inputTimelineTitle" class="form-input" placeholder="Misal: Pertama Kali Pergi Berdua" maxlength="90" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputTimelineStory">Cerita Singkat</label>
+          <textarea id="inputTimelineStory" class="form-textarea" placeholder="Tuliskan kenangan manis di balik momen ini..." required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-rose">Simpan Momen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalPhoto" role="dialog" aria-modal="true" aria-labelledby="modalPhotoTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalPhotoTitle">Tambah Foto Polaroid</h3>
+        <button type="button" class="icon-action" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formPhoto">
+        <input type="hidden" id="photoEditId" />
+        <div class="form-group">
+          <label class="form-label" for="inputPhotoFile">Pilih Foto atau Video dari Perangkat</label>
+          <div class="upload-dropzone" id="uploadDropzone">
+            <input type="file" id="inputPhotoFile" accept="image/*,video/*" />
+            <p class="upload-dropzone-title">Klik atau tarik foto / video ke sini</p>
+            <p class="upload-dropzone-sub">Mendukung JPG, PNG, WebP, MP4, WebM, MOV — tersimpan otomatis di browser</p>
+          </div>
+          <div class="upload-preview" id="uploadPreview">
+            <img id="uploadPreviewImg" alt="Pratinjau foto" />
+            <video id="uploadPreviewVideo" muted loop playsinline controls style="display:none;"></video>
+          </div>
+          <p class="form-error" id="photoError">Silakan pilih satu foto atau video terlebih dahulu.</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputPhotoCaption">Caption Polaroid</label>
+          <input type="text" id="inputPhotoCaption" class="form-input" placeholder="Misal: Senyum favoritku" maxlength="90" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputPhotoLayout">Bentuk Bingkai Polaroid</label>
+          <select id="inputPhotoLayout" class="form-select">
+            <option value="auto">Otomatis (sesuai ukuran media)</option>
+            <option value="landscape">Landscape (Lebar &mdash; 2 kolom)</option>
+            <option value="portrait">Potret (Vertikal 4:5)</option>
+            <option value="square">Kotak (1:1)</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-rose">Simpan ke Galeri</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalCardTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalCardTitle">Tambah Kartu Baru</h3>
+        <button type="button" class="icon-action" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formCard">
+        <input type="hidden" id="cardEditId" />
+        <div class="form-group">
+          <label class="form-label" for="inputCardFront">Judul di Sisi Depan</label>
+          <input type="text" id="inputCardFront" class="form-input" placeholder="Misal: Caramu Mendengarkan" maxlength="65" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputCardBack">Pesan di Sisi Belakang</label>
+          <textarea id="inputCardBack" class="form-textarea" placeholder="Tulis pesan manis untuk Abel..." required></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-rose">Simpan Kartu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalLetter" role="dialog" aria-modal="true" aria-labelledby="modalLetterTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalLetterTitle">Edit Surat Cinta</h3>
+        <button type="button" class="icon-action" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="formLetter">
+        <div class="form-group">
+          <label class="form-label" for="inputLetterSalutation">Sapaan Pembuka</label>
+          <input type="text" id="inputLetterSalutation" class="form-input" placeholder="Untuk kita berdua — Abel &amp; Lidya," maxlength="80" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputLetterBody">Isi Surat</label>
+          <textarea id="inputLetterBody" class="form-textarea form-textarea-lg" placeholder="Tuliskan surat cintamu di sini..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inputLetterSignature">Penutup</label>
+          <input type="text" id="inputLetterSignature" class="form-input" placeholder="Selalu bersama, Abel &amp; Lidya" maxlength="80" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-rose">Simpan Surat</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalConfirm" role="dialog" aria-modal="true" aria-labelledby="modalConfirmTitle">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalConfirmTitle">Konfirmasi</h3>
+        <button type="button" class="icon-action" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <p id="confirmMessage" class="confirm-message"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-modal>Batal</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmAction">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalLightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto atau video">
+    <div class="modal-dialog lightbox-dialog">
+      <div class="lightbox-close-row">
+        <button type="button" class="icon-action" data-close-modal aria-label="Tutup pratinjau">&times;</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" alt="" />
+      <video id="lightboxVideo" class="lightbox-video" controls playsinline style="display:none;"></video>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modular Vanilla Scripts (classic defer so file:// works with zero CORS errors) -->
+  <script defer src="js/mediaDb.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/counter.js"></script>
+  <script defer src="js/timeline.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/flipcards.js"></script>
+  <script defer src="js/letter.js"></script>
+  <script defer src="js/music.js"></script>
+  <script defer src="js/lockscreen.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
