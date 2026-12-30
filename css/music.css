@@ -105,7 +105,7 @@
   max-width: 100%;
   min-height: calc(100vh - var(--nav-height));
   margin: 0 auto;
-  padding: 56px 36px 64px;
+  padding: 40px 36px 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -477,14 +477,14 @@
 
 /* Karaoke Word-by-Word Lyric Slot (Above Main Photo) */
 .lyric-slot {
-  min-height: 86px;
+  min-height: 78px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   text-align: center;
   position: relative;
   overflow: visible;
-  padding: 6px 8px 18px;
+  padding: 16px 8px 16px;
 }
 
 .lyric-text {
@@ -590,7 +590,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  max-height: 60vh;
+  max-height: 55vh;
   perspective: 1200px;
 }
 
@@ -641,6 +641,10 @@
   object-fit: cover;
   transform: scale(1.02);
   will-change: transform;
+}
+
+.music-photo-img {
+  object-position: center 24%;
 }
 
 .music-photo-video {

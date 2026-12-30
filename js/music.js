@@ -8,7 +8,7 @@
   const DEFAULT_DURATION = 59;
   const DEFAULT_AUDIO_SRC = 'audio/about-you.mp3';
   const DEFAULT_ALBUM_COVER_SRC = 'images/about-you-cover.jpg';
-  const MUSIC_MEDIA_KEY = 'abel_lidya_music_photos_v1';
+  const MUSIC_MEDIA_KEY = 'abel_lidya_music_photos_v2';
 
   const LYRIC_SLIDES = [
     {
@@ -17,7 +17,7 @@
       animationType: 'slide-right',
       cardIn: 'card-in-bl',
       cardOut: 'card-out-right',
-      image: 'images/moments/foto-04.jpg',
+      image: 'images/moments/foto-06.jpg',
       words: [
         { text: 'Do', time: 0.45 },
         { text: 'you', time: 0.75 },
@@ -33,7 +33,7 @@
       animationType: 'slide-up',
       cardIn: 'card-in-bl',
       cardOut: 'card-out-left',
-      image: 'images/moments/foto-06.jpg',
+      image: 'images/moments/foto-02.jpg',
       words: [
         { text: 'Do', time: 5.35 },
         { text: 'you', time: 5.65 },
@@ -66,7 +66,7 @@
       cardIn: 'card-in-bl',
       cardOut: 'card-out-tl',
       videoSrc: 'videos/video-1.mp4',
-      image: 'images/moments/foto-05.jpg',
+      image: 'images/moments/foto-04.jpg',
       words: [
         { text: 'About', time: 15.1 },
         { text: 'you...', time: 15.85 }
@@ -78,7 +78,7 @@
       animationType: 'slide-left',
       cardIn: 'card-in-br',
       cardOut: 'card-out-right',
-      image: 'images/moments/foto-07.jpg',
+      image: 'images/moments/foto-03.jpg',
       words: [
         { text: 'There', time: 20.7 },
         { text: 'was', time: 20.95 },
@@ -98,7 +98,7 @@
       animationType: 'slide-down',
       cardIn: 'card-in-tl',
       cardOut: 'card-out-left',
-      image: 'images/moments/foto-08.jpg',
+      image: 'images/moments/foto-04.jpg',
       words: [
         { text: "It's", time: 25.75 },
         { text: 'the', time: 26.0 },
@@ -119,7 +119,7 @@
       cardIn: 'card-in-br',
       cardOut: 'card-out-right',
       videoSrc: 'videos/video-2.mp4',
-      image: 'images/moments/foto-09.jpg',
+      image: 'images/moments/foto-07.jpg',
       words: [
         { text: 'And', time: 30.65 },
         { text: 'I', time: 30.9 },
@@ -136,7 +136,7 @@
       animationType: 'slide-right',
       cardIn: 'card-in-bl',
       cardOut: 'card-out-left',
-      image: 'images/moments/foto-12.jpg',
+      image: 'images/moments/foto-08.jpg',
       words: [
         { text: 'I', time: 33.3 },
         { text: 'miss', time: 33.6 },
@@ -152,7 +152,7 @@
       animationType: 'slide-down',
       cardIn: 'card-in-tr',
       cardOut: 'card-out-right',
-      image: 'images/moments/foto-14.jpg',
+      image: 'images/moments/foto-12.jpg',
       words: [
         { text: 'I', time: 36.3 },
         { text: 'never', time: 36.6 },
@@ -184,7 +184,7 @@
       animationType: 'slide-up',
       cardIn: 'card-in-br',
       cardOut: 'card-out-right',
-      image: 'images/moments/foto-18.jpg',
+      image: 'images/moments/foto-05.jpg',
       words: [
         { text: 'About', time: 45.2 },
         { text: 'you...', time: 46.0 }
@@ -196,7 +196,7 @@
       animationType: 'slide-right',
       cardIn: 'card-in-bl',
       cardOut: 'card-out-left',
-      image: 'images/moments/foto-05.jpg',
+      image: 'images/moments/foto-18.jpg',
       words: [
         { text: 'Do', time: 50.35 },
         { text: 'you', time: 50.65 },
