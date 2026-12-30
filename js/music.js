@@ -17,7 +17,7 @@
       animationType: 'slide-right',
       cardIn: 'card-in-bl',
       cardOut: 'card-out-right',
-      image: null,
+      image: 'images/moments/foto-04.jpg',
       words: [
         { text: 'Do', time: 0.45 },
         { text: 'you', time: 0.75 },
@@ -33,7 +33,7 @@
       animationType: 'slide-up',
       cardIn: 'card-in-bl',
       cardOut: 'card-out-left',
-      image: null,
+      image: 'images/moments/foto-06.jpg',
       words: [
         { text: 'Do', time: 5.35 },
         { text: 'you', time: 5.65 },
@@ -49,7 +49,7 @@
       animationType: 'slide-left',
       cardIn: 'card-in-br',
       cardOut: 'card-out-tr',
-      image: null,
+      image: 'images/moments/foto-01.jpg',
       words: [
         { text: 'Do', time: 10.35 },
         { text: 'you', time: 10.65 },
@@ -65,7 +65,8 @@
       animationType: 'cinematic-zoom',
       cardIn: 'card-in-bl',
       cardOut: 'card-out-tl',
-      image: null,
+      videoSrc: 'videos/video-1.mp4',
+      image: 'images/moments/foto-05.jpg',
       words: [
         { text: 'About', time: 15.1 },
         { text: 'you...', time: 15.85 }
@@ -77,7 +78,7 @@
       animationType: 'slide-left',
       cardIn: 'card-in-br',
       cardOut: 'card-out-right',
-      image: null,
+      image: 'images/moments/foto-07.jpg',
       words: [
         { text: 'There', time: 20.7 },
         { text: 'was', time: 20.95 },
@@ -97,7 +98,7 @@
       animationType: 'slide-down',
       cardIn: 'card-in-tl',
       cardOut: 'card-out-left',
-      image: null,
+      image: 'images/moments/foto-08.jpg',
       words: [
         { text: "It's", time: 25.75 },
         { text: 'the', time: 26.0 },
@@ -117,7 +118,8 @@
       animationType: 'slide-left',
       cardIn: 'card-in-br',
       cardOut: 'card-out-right',
-      image: null,
+      videoSrc: 'videos/video-2.mp4',
+      image: 'images/moments/foto-09.jpg',
       words: [
         { text: 'And', time: 30.65 },
         { text: 'I', time: 30.9 },
@@ -134,7 +136,7 @@
       animationType: 'slide-right',
       cardIn: 'card-in-bl',
       cardOut: 'card-out-left',
-      image: null,
+      image: 'images/moments/foto-12.jpg',
       words: [
         { text: 'I', time: 33.3 },
         { text: 'miss', time: 33.6 },
@@ -150,7 +152,7 @@
       animationType: 'slide-down',
       cardIn: 'card-in-tr',
       cardOut: 'card-out-right',
-      image: null,
+      image: 'images/moments/foto-14.jpg',
       words: [
         { text: 'I', time: 36.3 },
         { text: 'never', time: 36.6 },
@@ -167,7 +169,8 @@
       animationType: 'cinematic-zoom',
       cardIn: 'card-in-bl',
       cardOut: 'card-out-tl',
-      image: null,
+      videoSrc: 'videos/video-3.mp4',
+      image: 'images/moments/foto-16.jpg',
       words: [
         { text: 'I', time: 39.95 },
         { text: 'think', time: 40.3 },
@@ -181,7 +184,7 @@
       animationType: 'slide-up',
       cardIn: 'card-in-br',
       cardOut: 'card-out-right',
-      image: null,
+      image: 'images/moments/foto-18.jpg',
       words: [
         { text: 'About', time: 45.2 },
         { text: 'you...', time: 46.0 }
@@ -193,7 +196,7 @@
       animationType: 'slide-right',
       cardIn: 'card-in-bl',
       cardOut: 'card-out-left',
-      image: null,
+      image: 'images/moments/foto-05.jpg',
       words: [
         { text: 'Do', time: 50.35 },
         { text: 'you', time: 50.65 },
@@ -209,7 +212,7 @@
       animationType: 'cinematic-zoom',
       cardIn: 'card-in-br',
       cardOut: 'card-out-right',
-      image: null,
+      image: 'images/moments/foto-09.jpg',
       words: [
         { text: 'About', time: 55.15 },
         { text: 'you?', time: 55.9 }
@@ -321,14 +324,18 @@
       }
     }
 
+    if (slide.videoSrc) return { type: 'video', url: slide.videoSrc };
     if (slide.image) return { type: 'image', url: slide.image };
 
     const gallery = (App.state && Array.isArray(App.state.gallery)) ? App.state.gallery : [];
     if (gallery.length > 0) {
       const gItem = gallery[idx % gallery.length];
-      if (gItem.mediaType === 'video' && gItem.mediaKey && App.mediaDb) {
-        const url = await App.mediaDb.getUrl(gItem.mediaKey);
-        if (url) return { type: 'video', url };
+      if (gItem.mediaType === 'video') {
+        if (gItem.videoSrc) return { type: 'video', url: gItem.videoSrc };
+        if (gItem.mediaKey && App.mediaDb) {
+          const url = await App.mediaDb.getUrl(gItem.mediaKey);
+          if (url) return { type: 'video', url };
+        }
       }
       if (gItem.image) return { type: 'image', url: gItem.image };
     }

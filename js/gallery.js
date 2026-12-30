@@ -166,7 +166,7 @@
 
       const mediaMarkup = isVideo
         ? `
-          <video data-gallery-video="${escapeHTML(item.mediaKey || '')}" muted loop playsinline autoplay preload="metadata"></video>
+          <video ${item.videoSrc ? `src="${escapeHTML(item.videoSrc)}"` : ''} data-gallery-video="${escapeHTML(item.mediaKey || '')}" muted loop playsinline autoplay preload="metadata"></video>
           <span class="polaroid-video-badge" aria-hidden="true">
             <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
             Video
@@ -236,18 +236,22 @@
         }
       }
 
-      if (vidEl && App.mediaDb) {
+      if (vidEl) {
         const key = vidEl.getAttribute('data-gallery-video');
-        if (key) {
+        const onMeta = () => {
+          if (layout === 'auto') {
+            applyCardLayoutClass(cardEl, 'auto', vidEl.videoWidth, vidEl.videoHeight);
+          }
+          vidEl.play?.().catch(() => {});
+        };
+        if (vidEl.getAttribute('src')) {
+          if (vidEl.readyState >= 1) onMeta();
+          else vidEl.addEventListener('loadedmetadata', onMeta, { once: true });
+        } else if (key && App.mediaDb) {
           App.mediaDb.getUrl(key).then((url) => {
             if (!url) return;
             vidEl.src = url;
-            vidEl.addEventListener('loadedmetadata', () => {
-              if (layout === 'auto') {
-                applyCardLayoutClass(cardEl, 'auto', vidEl.videoWidth, vidEl.videoHeight);
-              }
-              vidEl.play?.().catch(() => {});
-            }, { once: true });
+            vidEl.addEventListener('loadedmetadata', onMeta, { once: true });
           });
         }
       }
@@ -299,13 +303,13 @@
           const mediaKey = existing?.mediaKey || App.ui.uid('galvid');
           await App.mediaDb.put(mediaKey, file);
           App.state.gallery = App.state.gallery.map((p) =>
-            p.id === targetId ? { ...p, mediaType: 'video', mediaKey, image: '', layout: 'auto' } : p
+            p.id === targetId ? { ...p, mediaType: 'video', mediaKey, videoSrc: '', image: '', layout: 'auto' } : p
           );
         } else {
           if (existing?.mediaKey) await App.mediaDb.remove(existing.mediaKey);
           const dataUrl = await compressImageFile(file);
           App.state.gallery = App.state.gallery.map((p) =>
-            p.id === targetId ? { ...p, mediaType: 'image', mediaKey: '', image: dataUrl, layout: 'auto' } : p
+            p.id === targetId ? { ...p, mediaType: 'image', mediaKey: '', videoSrc: '', image: dataUrl, layout: 'auto' } : p
           );
         }
 
@@ -420,8 +424,8 @@
         pendingPhotoDataUrl = item.image || '';
 
         resetModalPreview();
-        if (pendingMediaType === 'video' && item.mediaKey && App.mediaDb) {
-          const url = await App.mediaDb.getUrl(item.mediaKey);
+        if (pendingMediaType === 'video') {
+          const url = item.videoSrc || (item.mediaKey && App.mediaDb ? await App.mediaDb.getUrl(item.mediaKey) : null);
           if (url) showModalVideoPreview(url);
         } else if (item.image) {
           showModalImagePreview(item.image);
@@ -464,8 +468,8 @@
         if (!item) return;
 
         lightboxCaption.textContent = item.caption;
-        if (item.mediaType === 'video' && item.mediaKey && App.mediaDb) {
-          const url = await App.mediaDb.getUrl(item.mediaKey);
+        if (item.mediaType === 'video') {
+          const url = item.videoSrc || (item.mediaKey && App.mediaDb ? await App.mediaDb.getUrl(item.mediaKey) : null);
           if (!url) {
             App.ui.showToast('Berkas video tidak ditemukan di penyimpanan browser.', true);
             return;
@@ -496,7 +500,7 @@
       const existing = editId ? App.state.gallery.find((p) => p.id === editId) : null;
 
       const hasMedia = pendingMediaType === 'video'
-        ? Boolean(pendingVideoFile || (existing && existing.mediaType === 'video' && existing.mediaKey))
+        ? Boolean(pendingVideoFile || (existing && existing.mediaType === 'video' && (existing.videoSrc || existing.mediaKey)))
         : Boolean(pendingPhotoDataUrl);
 
       if (!hasMedia) {
@@ -509,19 +513,23 @@
       const prev = [...App.state.gallery];
       try {
         if (pendingMediaType === 'video') {
-          let mediaKey = existing?.mediaKey || App.ui.uid('galvid');
+          let mediaKey = existing?.mediaKey || '';
+          let videoSrc = existing?.videoSrc || '';
           if (pendingVideoFile) {
+            mediaKey = mediaKey || App.ui.uid('galvid');
+            videoSrc = '';
             await App.mediaDb.put(mediaKey, pendingVideoFile);
           }
           if (editId) {
             App.state.gallery = App.state.gallery.map((p) =>
-              p.id === editId ? { ...p, mediaType: 'video', mediaKey, image: '', caption, layout } : p
+              p.id === editId ? { ...p, mediaType: 'video', mediaKey, videoSrc, image: '', caption, layout } : p
             );
           } else {
             App.state.gallery.push({
               id: App.ui.uid('ph'),
               mediaType: 'video',
               mediaKey,
+              videoSrc,
               image: '',
               caption,
               layout
@@ -533,7 +541,7 @@
           }
           if (editId) {
             App.state.gallery = App.state.gallery.map((p) =>
-              p.id === editId ? { ...p, mediaType: 'image', mediaKey: '', image: pendingPhotoDataUrl, caption, layout } : p
+              p.id === editId ? { ...p, mediaType: 'image', mediaKey: '', videoSrc: '', image: pendingPhotoDataUrl, caption, layout } : p
             );
           } else {
             App.state.gallery.push({

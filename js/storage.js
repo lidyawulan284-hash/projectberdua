@@ -1,26 +1,12 @@
 (function (App) {
   'use strict';
 
-  const STORAGE_KEY = 'lidya_abel_ruang_kita_v2';
+  const STORAGE_KEY = 'abel_lidya_ruang_kita_v3';
   const LETTER_VERSION = 2;
-
-  function makePlaceholderSvg(bgColor, textColor, label) {
-    const svg = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
-        <rect width="600" height="600" fill="${bgColor}"/>
-        <text x="50%" y="51%" dominant-baseline="middle" text-anchor="middle"
-              font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif"
-              font-size="42" font-weight="600" letter-spacing="0.5" fill="${textColor}">
-          ${label}
-        </text>
-      </svg>
-    `.trim();
-    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-  }
 
   function getDefaultData() {
     return {
-      anniversaryDate: '2024-02-14T19:00',
+      anniversaryDate: '2026-01-14T00:00',
       heartsEnabled: true,
       letterVersion: LETTER_VERSION,
       timeline: [
@@ -38,27 +24,33 @@
         },
         {
           id: 'tl-3',
-          tag: '14 FEBRUARI 2024',
+          tag: '14 JANUARI 2026',
           title: 'Hari Kita Memilih Bersama',
-          story: 'Hari dimana kita resmi melangkah sebagai kita. Terima kasih sudah menjadi teman, pasangan, sekaligus rumah ternyamanku, Abel.'
+          story: 'Hari dimana kita resmi melangkah sebagai kita. Terima kasih sudah menjadi teman, pasangan, sekaligus rumah ternyamanku.'
         }
       ],
       gallery: [
-        {
-          id: 'ph-1',
-          image: makePlaceholderSvg('#F2DDD9', '#AD6369', 'Abel &amp; Lidya 1'),
-          caption: 'Senyum favoritku'
-        },
-        {
-          id: 'ph-2',
-          image: makePlaceholderSvg('#ECE4D8', '#6B625C', 'Abel &amp; Lidya 2'),
-          caption: 'Sore yang tenang bersamamu'
-        },
-        {
-          id: 'ph-3',
-          image: makePlaceholderSvg('#F8E9E6', '#C0747B', 'Abel &amp; Lidya 3'),
-          caption: 'Selalu jadi tempat pulang'
-        }
+        { id: 'ph-1', mediaType: 'image', image: 'images/moments/foto-04.jpg', caption: 'Serasi pakai baju maroon', layout: 'landscape' },
+        { id: 'ph-2', mediaType: 'image', image: 'images/moments/foto-01.jpg', caption: 'Dari kecil sampai akhirnya ketemu', layout: 'portrait' },
+        { id: 'ph-3', mediaType: 'image', image: 'images/moments/foto-10.jpg', caption: 'Duduk berdua paling tenang', layout: 'portrait' },
+        { id: 'ph-vid-1', mediaType: 'video', videoSrc: 'videos/video-1.mp4', image: '', caption: 'Momen bergerak kita #1', layout: 'auto' },
+        { id: 'ph-4', mediaType: 'image', image: 'images/moments/foto-05.jpg', caption: 'Malam santai berdua', layout: 'landscape' },
+        { id: 'ph-5', mediaType: 'image', image: 'images/moments/foto-02.jpg', caption: 'Mirror selfie hitam putih', layout: 'portrait' },
+        { id: 'ph-6', mediaType: 'image', image: 'images/moments/foto-06.jpg', caption: 'Obrolan kecil yang selalu bikin ketawa', layout: 'landscape' },
+        { id: 'ph-7', mediaType: 'image', image: 'images/moments/foto-11.jpg', caption: 'Hari seru di festival', layout: 'portrait' },
+        { id: 'ph-vid-2', mediaType: 'video', videoSrc: 'videos/video-2.mp4', image: '', caption: 'Momen bergerak kita #2', layout: 'auto' },
+        { id: 'ph-8', mediaType: 'image', image: 'images/moments/foto-08.jpg', caption: 'Nugas bareng ditemani minuman favorit', layout: 'landscape' },
+        { id: 'ph-9', mediaType: 'image', image: 'images/moments/foto-03.jpg', caption: 'Selalu nyaman di dekatmu', layout: 'portrait' },
+        { id: 'ph-10', mediaType: 'image', image: 'images/moments/foto-07.jpg', caption: 'Pose kompak kita', layout: 'landscape' },
+        { id: 'ph-11', mediaType: 'image', image: 'images/moments/foto-13.jpg', caption: 'Gaya santai habis kuliah', layout: 'portrait' },
+        { id: 'ph-12', mediaType: 'image', image: 'images/moments/foto-12.jpg', caption: 'Cermin merah di kedai favorit', layout: 'landscape' },
+        { id: 'ph-vid-3', mediaType: 'video', videoSrc: 'videos/video-3.mp4', image: '', caption: 'Momen bergerak kita #3', layout: 'auto' },
+        { id: 'ph-13', mediaType: 'image', image: 'images/moments/foto-09.jpg', caption: 'Tingkah random bareng kamu', layout: 'landscape' },
+        { id: 'ph-14', mediaType: 'image', image: 'images/moments/foto-15.jpg', caption: 'Lucu bareng tanpa jaim', layout: 'portrait' },
+        { id: 'ph-15', mediaType: 'image', image: 'images/moments/foto-14.jpg', caption: 'Singgah sebentar buat ngopi', layout: 'landscape' },
+        { id: 'ph-16', mediaType: 'image', image: 'images/moments/foto-17.jpg', caption: 'Dari sudut cermin yang beda', layout: 'portrait' },
+        { id: 'ph-17', mediaType: 'image', image: 'images/moments/foto-16.jpg', caption: 'Momen receh malam hari', layout: 'landscape' },
+        { id: 'ph-18', mediaType: 'image', image: 'images/moments/foto-18.jpg', caption: 'Jalan-jalan sore di mall', layout: 'landscape' }
       ],
       flipCards: [
         {
@@ -114,24 +106,13 @@
       const raw = safeReadStorage();
       if (!raw) return def;
       const parsed = JSON.parse(raw);
-      const gallery = Array.isArray(parsed.gallery)
-        ? parsed.gallery.map((item) => {
-            if (item && typeof item.image === 'string' && item.image.startsWith('data:image/svg+xml')) {
-              return {
-                ...item,
-                image: item.image.replace(/Lidya%20%26amp%3B%20Abel/g, 'Abel%20%26amp%3B%20Lidya')
-              };
-            }
-            return item;
-          })
-        : def.gallery;
       const hasLatestLetter = parsed.letterVersion === LETTER_VERSION && parsed.loveLetter && typeof parsed.loveLetter === 'object';
       return {
         anniversaryDate: typeof parsed.anniversaryDate === 'string' ? parsed.anniversaryDate : def.anniversaryDate,
         heartsEnabled: typeof parsed.heartsEnabled === 'boolean' ? parsed.heartsEnabled : true,
         letterVersion: LETTER_VERSION,
         timeline: Array.isArray(parsed.timeline) ? parsed.timeline : def.timeline,
-        gallery,
+        gallery: Array.isArray(parsed.gallery) ? parsed.gallery : def.gallery,
         flipCards: Array.isArray(parsed.flipCards) ? parsed.flipCards : def.flipCards,
         loveLetter: hasLatestLetter
           ? {
@@ -157,7 +138,6 @@
         }
         return false;
       }
-      // Graceful fallback if localStorage is restricted in strict file:// or iframe mode
       return true;
     }
   }
